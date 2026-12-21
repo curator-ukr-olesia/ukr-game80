@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дієприкметник як особлива форма дієслова</title>
+<meta name="claude:search" content="Яскравий інтерактивний тренажер з української мови про дієприкметник: налаштування настрою, спільнокореневі слова, активні й пасивні дієприкметники, творення та чергування, культура мовлення, редактор помилок, і тест у форматі ЗНО з підрахунком балів. Схоже на інтерактивний робочий зошит для уроку.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* IDEA: the same bright workbook as the verb lesson — violet, orange, teal bands. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16121d);--ink:light-dark(#1d1626,#f2edf8);--mut:light-dark(#5f5670,#b3a8c4);--vi:#7c2fe0;--vi2:light-dark(#f1e8ff,#2a1f3a);--or:#f28c1b;--or2:light-dark(#fff3e3,#33261a);--te:#1597a0;--te2:light-dark(#e2f6f7,#14292b);--card:light-dark(#fff,#211a2b);--line:light-dark(#e4dcef,#3a2f4a);--ok:#1f9d55;--no:#e0394a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:900}
+h2{font-size:clamp(28px,4.5vw,44px)}
+h3.task{font-size:clamp(20px,2.6vw,26px);margin:28px 0 14px}
+.in{max-width:1240px;margin:0 auto;padding:56px 20px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{background:var(--vi);color:#fff;border:0;border-radius:999px;min-height:46px;padding:0 22px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.score{font-weight:700;color:var(--te)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--vi);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:999px}
+nav a:hover,nav a.on{background:rgba(255,255,255,.2)}
+</style>
+<nav aria-label="Розділи уроку">
+  <a href="#mood">Налаштування</a><a href="#start">Спостереження</a><a href="#what">Що це</a><a href="#kinds">Види</a><a href="#make">Творення</a><a href="#alt">Чергування</a><a href="#norm">Культура мовлення</a><a href="#zno">Тест</a>
+</nav>
+
+<style>
+#mood{background:var(--vi);color:#fff}
+#mood .lead{color:#e6d8ff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,70px)}
+.hero h1 span{color:var(--or);display:block}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.act{position:relative;background:#fff;color:#2a1847;border:0;border-radius:20px;padding:16px 10px 12px;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:16px;text-align:center;transition:transform .15s}
+.act:hover{transform:translateY(-3px)}
+.act svg{width:40px;height:40px}
+.act .st{position:absolute;top:-10px;right:-8px;background:var(--or);color:#fff;border-radius:999px;min-width:34px;height:34px;display:none;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 0 #b8600a}
+.act.v .st{display:flex;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.act.top{outline:5px solid var(--or)}
+#mood .btn{background:var(--or)}
+#mood .btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+#bridge{margin-top:18px;background:#fff;color:#2a1847;border-radius:20px;padding:16px 20px;font-size:18px;display:none}
+#bridge.on{display:block;animation:pop .4s}
+#bridge b{color:var(--vi)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.act{font-size:15px}}
+</style>
+<section id="mood"><div class="in hero">
+  <div>
+    <h1>Дієприкметник <span>ознака в дії</span></h1>
+    <p class="lead">Почнімо з настрою. Який ти сьогодні? Кожен учень обирає слово, яке найкраще описує його стан, — на картці з’являється зірочка з кількістю голосів.</p>
+    <div class="row">
+      <button class="btn" id="sumBtn">Підсумок</button>
+      <button class="btn ghost" id="rstBtn">Скинути</button>
+    </div>
+    <div id="bridge" aria-live="polite"></div>
+  </div>
+  <div class="acts" id="acts"></div>
+</div></section>
+
+<style>
+#start{background:var(--or2)}
+.txt{background:var(--card);border-radius:24px;padding:24px;font-size:clamp(19px,2.4vw,24px);line-height:1.9;border:2px solid var(--line)}
+.wd{border:0;background:transparent;padding:0 2px;border-radius:8px;font:inherit;line-height:1.4}
+.wd:hover{background:var(--vi2)}
+.wd.hit{background:var(--ok);color:#fff}
+.wd.miss{background:var(--no);color:#fff;animation:shake .3s}
+.wd sup{font-size:12px;font-weight:700;margin-left:4px;vertical-align:super}
+.wd.hit sup{color:#fff}
+#cogFb{margin-top:16px;font-size:18px;min-height:1.5em}
+#cogFb b{color:var(--vi)}
+</style>
+<section id="start"><div class="in">
+  <h2>Спостерігаємо</h2>
+  <p class="lead">Прочитай речення. Знайди й натисни всі спільнокореневі слова. Яка це частина мови?</p>
+  <div class="txt" id="cog"></div>
+  <p id="cogFb" aria-live="polite"></p>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-bottom:28px}
+.big{border-radius:24px;padding:24px;color:#fff}
+.big h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.big p{margin:0;font-size:18px}
+.big svg{width:72px;height:72px;float:right;margin-left:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.info{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.info h3{font-size:21px;margin-bottom:8px}
+.info p{margin:0 0 8px}
+.info .ex{font-weight:700;color:var(--te)}
+.num{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--or);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:8px}
+.def{font-size:clamp(20px,2.5vw,26px);font-weight:500;max-width:46ch;margin:0 0 24px}
+.def b{color:var(--vi)}
+</style>
+<section id="what"><div class="in">
+  <h2>Що таке дієприкметник</h2>
+  <p class="def"><b>Дієприкметник</b> — особлива форма дієслова, що виражає <b>ознаку предмета за дією</b>: прочитана книга, вишита сорочка, зів’ялі квіти.</p>
+  <div class="duo">
+    <div class="big" style="background:var(--or)"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 14h44M20 24h32M26 34h20M30 44h12M34 54h6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><h3>Руйнуючий вихор</h3><p>вихор, який сам руйнує</p></div>
+    <div class="big" style="background:var(--te)"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 62V32l26-20 26 20v30z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M30 62V44l8 6-4 12M44 30l-8 10" stroke="#fff" stroke-width="4"/></svg><h3>Зруйнований будинок</h3><p>будинок, який хтось зруйнував</p></div>
+  </div>
+  <div class="cols">
+    <div class="info"><span class="num">1</span><h3>Відповідає на питання</h3><p class="ex">який? яка? яке? які?</p></div>
+    <div class="info"><span class="num">2</span><h3>Змінюється</h3><p>за родами, числами, відмінками — як прикметник</p></div>
+    <div class="info"><span class="num">3</span><h3>Узгоджується з іменником</h3><p class="ex">побілілі стіни, у побілілих стінах</p></div>
+    <div class="info"><span class="num">4</span><h3>Має ознаки дієслова</h3><p>вид, час, стан (активний чи пасивний)</p></div>
+  </div>
+</div></section>
+
+<style>
+#kinds{background:var(--te2)}
+.tree{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:12px}
+.br{background:var(--card);border-radius:24px;border:3px solid;padding:20px}
+.br>h3{font-size:24px;margin-bottom:2px}
+.br>p{color:var(--mut);margin:0 0 14px}
+.leaves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.leaf{border-radius:16px;padding:14px;background:var(--bg)}
+.leaf b{display:block;margin-bottom:6px}
+.leaf span{display:block;color:var(--mut);font-size:15px}
+@media(max-width:820px){.tree{grid-template-columns:minmax(0,1fr)}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:12px}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pc .w{font-size:20px;font-weight:700;text-align:center}
+.pc .opts{display:flex;gap:6px}
+.pc .opts button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;padding:0 4px;line-height:1.1}
+.pc .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.pc .opts button.no{background:var(--no);border-color:var(--no);color:#fff}
+.pc .r{font-size:14px;color:var(--mut);min-height:1.3em;text-align:center}
+.pc.done{border-color:var(--ok)}
+.tally{font-weight:700;color:var(--te);margin:12px 0 0}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pc{padding:10px}.pc .w{font-size:17px}.pc .opts button{font-size:13px}}
+</style>
+<section id="kinds"><div class="in">
+  <h2>Активні й пасивні</h2>
+  <p class="lead">За значенням дієприкметники бувають активні та пасивні. Запитай себе: предмет сам виконує дію чи дію виконує над ним хтось інший?</p>
+  <div class="tree">
+    <div class="br" style="border-color:var(--or)"><h3 style="color:var(--or)">Активні</h3><p>ознака за дією, яку виконує сам предмет</p>
+      <div class="leaves">
+        <div class="leaf"><b>Теперішнього часу</b>тремтячий пес <span>(пес тремтить)</span>ревучий потік <span>(потік реве)</span></div>
+        <div class="leaf"><b>Минулого часу</b>зів’ялі квіти <span>(квіти зів’яли)</span>зміцнілі м’язи <span>(м’язи зміцніли)</span></div>
+      </div></div>
+    <div class="br" style="border-color:var(--te)"><h3 style="color:var(--te)">Пасивні</h3><p>ознака за дією, яку виконує над ним інший предмет</p>
+      <div class="leaves">
+        <div class="leaf"><b>Минулого часу</b>розбитий посуд <span>(хтось розбив)</span>викопана морква <span>(хтось викопав)</span></div>
+      </div></div>
+  </div>
+  <h3 class="task">Визнач вид дієприкметника</h3>
+  <div class="pgrid" id="kGame"></div>
+  <p class="tally" id="kGameT" aria-live="polite"></p>
+</div></section>
+
+<style>
+.ftab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-bottom:8px}
+.fr{border-radius:22px;padding:20px;background:var(--card);border:2px solid var(--line)}
+.fr h3{font-size:20px}
+.fr .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px;color:#fff;margin-bottom:8px}
+.fr .sf{color:var(--no);font-weight:700}
+.fr p{margin:0 0 6px}
+.fr .ex{color:var(--mut)}
+.tr{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}
+.tr h4{margin:0 0 4px;font-size:19px}
+.tr .s{color:var(--mut);margin:0 0 14px;font-size:15px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+.tg label{display:block;font-weight:700;margin-bottom:4px}
+.tin{width:100%;font:inherit;font-size:16px;padding:8px 10px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.tin.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.tin.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--bg))}
+@media(max-width:600px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="make"><div class="in">
+  <h2>Творення дієприкметників</h2>
+  <p class="lead">Кожен вид дієприкметника має свої суфікси.</p>
+  <div class="ftab">
+    <div class="fr"><span class="tag" style="background:var(--or)">Активні, теперішній час</span><h3>Основа теперішнього часу + <span class="sf">-уч- (-юч-), -ач- (-яч-)</span></h3><p class="ex">печуть — пек<span class="sf">уч</span>ий біль; тремтять — тремт<span class="sf">яч</span>а рука</p></div>
+    <div class="fr"><span class="tag" style="background:var(--or)">Активні, минулий час</span><h3>Основа інфінітива + <span class="sf">-л-</span></h3><p class="ex">достигнути — достиг<span class="sf">л</span>ий; посивіти — посиві<span class="sf">л</span>ий</p></div>
+    <div class="fr"><span class="tag" style="background:var(--te)">Пасивні, минулий час</span><h3>Основа інфінітива + <span class="sf">-н- (-ен-, -єн-), -т-</span></h3><p class="ex">зібрати — зібра<span class="sf">н</span>ий; бачити — бач<span class="sf">ен</span>ий; забути — забу<span class="sf">т</span>ий</p></div>
+  </div>
+  <div id="trainers"></div>
+</div></section>
+
+<style>
+#alt{background:var(--vi2)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px}
+.ic{border:0;border-radius:20px;min-height:120px;background:var(--vi);color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center}
+.ic .w{font-size:22px;font-weight:900}
+.ic .a{display:none;font-size:18px;font-weight:700}
+.ic .c{display:none;background:#fff;color:var(--vi);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px}
+.ic .h{font-size:13px;opacity:.8}
+.ic.open{background:var(--or)}
+.ic.open .a,.ic.open .c{display:block}.ic.open .h{display:none}
+@media(max-width:600px){.igrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ic .w{font-size:19px}}
+</style>
+<section id="alt"><div class="in">
+  <h2>Чергування при творенні</h2>
+  <p class="lead">У пасивних дієприкметниках приголосні основи можуть чергуватися. Утвори дієприкметник, назви чергування, а потім переверни картку.</p>
+  <div class="igrid" id="altG"></div>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:10px}
+.pr{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.pr .bad{font-size:18px;font-weight:700}
+.pr .good{display:none;color:var(--ok);font-weight:700;font-size:18px}
+.pr .h{color:var(--mut);font-size:14px}
+.pr.open .bad{color:var(--no);text-decoration:line-through;font-size:15px}
+.pr.open .good{display:block;animation:pop .3s}.pr.open .h{display:none}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.way{border-radius:20px;padding:18px;background:var(--te2)}
+.way b{display:block;color:var(--te);margin-bottom:6px;font-size:18px}
+.warn{background:var(--no);color:#fff;border-radius:22px;padding:18px 22px;font-size:18px;margin-bottom:22px}
+.eds{display:grid;gap:12px}
+.ed{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;text-align:left}
+.ed q{font-style:italic;font-size:18px}
+.ed .fix{font-weight:700;color:var(--ok);font-size:18px;display:block}
+.ed .bad2{color:var(--no);text-decoration:line-through;font-size:15px;display:block}
+.ed .hid{color:var(--mut);font-size:15px}
+@media(max-width:640px){.ed{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--vi);color:#fff;border-radius:24px;padding:22px;font-size:19px;margin-bottom:14px}
+.story i{opacity:.8;font-size:15px;display:block;margin-bottom:6px;font-style:normal}
+</style>
+<section id="norm"><div class="in">
+  <h2>Культура мовлення</h2>
+  <p class="warn">Активних дієприкметників теперішнього часу в сучасній українській мові варто уникати: їх уживання — стилістична помилка.</p>
+  <h3 class="task" style="margin-top:0">Як сказати правильно? Натисни на картку</h3>
+  <div class="pairs" id="pairs"></div>
+  <h3 class="task">Чим замінити активний дієприкметник</h3>
+  <div class="ways" id="ways"></div>
+  <h3 class="task">Я — редактор</h3>
+  <div class="story"><i>Дівчина перед дзеркалом:</i>«О, ні! Я забула про цю засохшу пляму. Тепер з нею жодний миючий засіб не впорається. Що я скажу подругам? Давайте відкладемо виступ. Я не хочу мати неохайний вигляд, одягнувши брудну сукню».</div>
+  <p class="lead">Знайди в її словах три помилки. Натисни на рядок, щоб перевірити.</p>
+  <div class="eds" id="eds"></div>
+</div></section>
+
+
+<style>
+#zno{background:var(--vi);color:#fff}
+#zno .lead{color:#e6d8ff}
+.zbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.zprog{flex:1;min-width:160px;height:14px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.zprog i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.zsc{font-weight:900;font-size:22px}
+.zcard{background:var(--card);color:var(--ink);border-radius:26px;padding:26px}
+.zcard .num2{color:var(--or);font-weight:700;font-size:15px}
+.zcard h3{font-size:clamp(19px,2.6vw,25px);font-weight:700;margin:6px 0 18px;line-height:1.3}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:10px 16px;font-size:17px;color:var(--ink)}
+.qopts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.qopts button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--card))}
+.qopts button b{color:var(--vi);margin-right:8px}
+.fb{margin-top:12px;min-height:1.5em;font-size:16px}
+.znav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.dots button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:700;font-size:14px}
+.dots button.cur{background:#fff;color:var(--vi)}
+.dots button.ok{background:var(--ok);border-color:var(--ok)}
+.dots button.no{background:var(--no);border-color:var(--no)}
+#final{display:none;text-align:center}
+#final.on{display:block}
+#final .bigsc{font-size:72px;font-weight:900;color:var(--vi);line-height:1}
+@media(max-width:600px){.zcard{padding:18px}}
+</style>
+<section id="zno"><div class="in">
+  <h2>Тест у форматі ЗНО</h2>
+  <p class="lead">39 завдань з однією правильною відповіддю. Завдання з позначкою «з сайту ЗНО-онлайн» складено за матеріалами розділу «Дієприкметник» на <a href="https://zno.osvita.ua/ukrmova/tag-diyeprikmetnik_1/" style="color:#fff">zno.osvita.ua</a> (без завдань про дієприкметниковий зворот). Решта — з презентації уроку та у форматі ЗНО.</p>
+  <div class="zbar"><div class="zprog"><i id="zp"></i></div><span class="zsc" id="zs">0 / 39</span></div>
+  <div class="zcard" id="zcard">
+    <div id="zq"></div>
+    <div id="final"><div class="bigsc" id="fbig"></div><p id="fmsg"></p><button class="btn" id="zAgain">Пройти ще раз</button></div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div></section>
+
+<style>
+footer{padding:28px 20px;text-align:center;color:var(--mut);font-size:14px}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+<footer>Тренажер до уроку «Дієприкметник як особлива форма дієслова».</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LU='АБВГД';
+function confetti(n=40){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cs=['#7c2fe0','#f28c1b','#1597a0','#1f9d55','#ffd23f'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=cs[i%5];s.style.animationDelay=Math.random()*.5+'s';s.style.animationDuration=1.2+Math.random()+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2800)}}
+const S={votes:Array(9).fill(0),z:{},zi:0};
+const hot=window.claude?.hot;
+
+/* ---------- 1. Mood ---------- */
+const face=(c,m,e)=>`<circle cx="20" cy="20" r="17" fill="${c}"/>${e}<path d="${m}" stroke="#2a1847" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+const eyes='<circle cx="14" cy="16" r="2.2" fill="#2a1847"/><circle cx="26" cy="16" r="2.2" fill="#2a1847"/>';
+const moods=[['зацікавлений',face('#ffd23f','M13 26q7 5 14 0',eyes+'<path d="M10 10l6 2M30 10l-6 2" stroke="#2a1847" stroke-width="2"/>')],
+['захоплений',face('#f28c1b','M12 24q8 9 16 0z','<path d="M11 15l3-3 3 3M23 15l3-3 3 3" stroke="#2a1847" stroke-width="2.2" fill="none"/>')],
+['задоволений',face('#9be37a','M13 25q7 6 14 0','<path d="M11 16q3-3 6 0M23 16q3-3 6 0" stroke="#2a1847" stroke-width="2.2" fill="none"/>')],
+['натхнений',face('#c9a7ff','M13 25q7 6 14 0',eyes+'<path d="M20 1l2 4 4 1-4 1-2 4-2-4-4-1 4-1z" fill="#fff"/>')],
+['зосереджений',face('#7fd3d8','M14 27h12',eyes+'<path d="M10 11l7 2M30 11l-7 2" stroke="#2a1847" stroke-width="2"/>')],
+['схвильований',face('#ffb3c1','M14 27q3-3 6 0t6 0',eyes)],
+['втомлений',face('#d9d3e3','M14 27q6-3 12 0','<path d="M11 17h6M23 17h6" stroke="#2a1847" stroke-width="2.2"/>')],
+['заспокоєний',face('#b7e4f9','M14 25q6 4 12 0','<path d="M11 17q3 2 6 0M23 17q3 2 6 0" stroke="#2a1847" stroke-width="2.2" fill="none"/>')],
+['збентежений',face('#ffe08a','M14 27q6-2 12 1',eyes+'<circle cx="31" cy="8" r="3" fill="#7fd3d8"/>')]];
+function drawActs(){$('acts').innerHTML=moods.map(([t,svg],i)=>`<button class="act${S.votes[i]?' v':''}" data-i="${i}" aria-label="${t}: голосів ${S.votes[i]}"><svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg>${t}<span class="st">★${S.votes[i]}</span></button>`).join('')}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;S.votes[+b.dataset.i]++;drawActs();$('bridge').classList.remove('on')});
+$('sumBtn').onclick=()=>{const m=Math.max(...S.votes);drawActs();if(!m){$('bridge').textContent='Спершу оберіть свій настрій!';$('bridge').classList.add('on');return}
+  const top=S.votes.map((v,i)=>v===m?i:-1).filter(i=>i>=0);top.forEach(i=>$('acts').children[i].classList.add('top'));
+  $('bridge').innerHTML=`Сьогодні клас найбільше <b>${top.map(i=>moods[i][0]).join(', ')}</b>. А тепер погляньте: усі ці слова означають ознаку за дією — <b>зацікавлений</b>, бо тебе зацікавили; <b>втомлений</b>, бо тебе втомили. Це <b>дієприкметники</b>!`;$('bridge').classList.add('on');confetti(50)};
+$('rstBtn').onclick=()=>{S.votes.fill(0);drawActs();$('bridge').classList.remove('on')};
+
+/* ---------- 2. Cognates ---------- */
+const cogText='Із кожним осіннім днем з’являється все більше жовтого листя. Барвисті квіти зникають, жовтіє трава. Пожовкле на деревах листя опадає.';
+const cogKey={'жовтого':'прикметник','жовтіє':'дієслово','Пожовкле':'дієприкметник'};
+$('cog').innerHTML=cogText.split(/(\s+)/).map(t=>{if(/^\s+$/.test(t))return t;const w=t.replace(/[.,]/g,''),p=t.slice(w.length);return `<button class="wd" data-w="${esc(w)}">${esc(w)}</button>${p}`}).join('');
+let cogFound=0;
+$('cog').addEventListener('click',e=>{const b=e.target.closest('.wd');if(!b||b.classList.contains('hit'))return;const w=b.dataset.w;
+  if(cogKey[w]){b.classList.add('hit');b.insertAdjacentHTML('beforeend',`<sup>${cogKey[w]}</sup>`);cogFound++;
+    $('cogFb').innerHTML=cogFound<3?`Знайдено ${cogFound} з 3. Шукай далі!`:'Чудово! Спільний корінь <b>-жовт-</b>. «Жовтий» — постійна ознака (прикметник), «жовтіє» — дія (дієслово), а <b>«пожовкле»</b> — ознака, що з’явилася внаслідок дії: листя пожовкло. Це <b>дієприкметник</b>.';if(cogFound===3)confetti(60)}
+  else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),600)}});
+
+/* ---------- generic pick game ---------- */
+function pick(id,items,labels){const box=$(id),T=$(id+'T');let ok=0,done=0;
+  box.innerHTML=items.map((it,i)=>`<div class="pc" data-i="${i}"><span class="w">${esc(it[0])}</span><div class="opts">${labels.map((l,k)=>`<button data-k="${k}">${l}</button>`).join('')}</div><span class="r"></span></div>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.pc');if(c.dataset.t)return;const it=items[+c.dataset.i],k=+b.dataset.k;
+    c.querySelectorAll('button').forEach((x,j)=>{if(j===it[1])x.classList.add('ok')});c.dataset.t=1;done++;
+    if(k===it[1]){ok++;c.classList.add('done');confetti(12)}else b.classList.add('no');
+    c.querySelector('.r').textContent=it[2]||'';T.textContent=`Правильно: ${ok} з ${done}`;if(done===items.length&&ok===items.length)confetti(60)})}
+pick('kGame',[['пишучий',0,'хтось пише зараз'],['змарнілий',1,'сам змарнів'],['розбитий',2,'хтось розбив'],['лежачий',0,'лежить зараз'],['посивілий',1,'сам посивів'],['скошений',2,'хтось скосив'],['тремтячий',0,'тремтить зараз'],['зів’ялий',1,'сам зів’яв'],['викопаний',2,'хтось викопав'],['ревучий',0,'реве зараз'],['зміцнілий',1,'сам зміцнів'],['побілений',2,'хтось побілив']],['акт. тепер.','акт. мин.','пас. мин.']);
+
+/* ---------- 3. Trainers ---------- */
+const TR=[['I. Утвори активні дієприкметники теперішнього часу','Зразок: зеленіють — зеленіючий',[['пишуть','пишучий'],['відцвітають','відцвітаючий'],['працюють','працюючий'],['лежать','лежачий'],['сплять','сплячий']]],
+['II. Утвори активні дієприкметники минулого часу доконаного виду','Зразок: почорніти — почорнілий',[['засмагнути','засмаглий'],['побіліти','побілілий'],['повеселіти','повеселілий'],['пожовтіти','пожовтілий'],['посивіти','посивілий']]],
+['III. Утвори пасивні дієприкметники минулого часу','Зразок: вишити — вишитий, сказати — сказаний, викроїти — викроєний',[['прочитати','прочитаний'],['зробити','зроблений'],['перерити','переритий'],['намалювати','намальований'],['озброїти','озброєний']]]];
+$('trainers').innerHTML=TR.map(([h,s,rows],t)=>`<div class="tr"><h4>${h}</h4><p class="s">${s}</p><div class="tg">${rows.map(([v],i)=>`<div><label for="t${t}_${i}">${v}</label><input class="tin" id="t${t}_${i}" autocomplete="off" spellcheck="false"></div>`).join('')}</div><div class="row"><button class="btn" data-c="${t}">Перевірити</button><button class="btn ghost" data-s="${t}">Показати відповіді</button><span class="score" id="ts${t}" aria-live="polite"></span></div></div>`).join('');
+const norm=s=>s.trim().toLowerCase().replace(/[’ʼ`´‘']/g,"'");
+$('trainers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c!==undefined){const t=+b.dataset.c;let ok=0;TR[t][2].forEach(([v,a],i)=>{const el=$(`t${t}_${i}`),g=norm(el.value)===norm(a);el.classList.toggle('ok',g);el.classList.toggle('no',!g&&el.value.trim()!=='');if(g)ok++});$('ts'+t).textContent=`Правильно: ${ok} з ${TR[t][2].length}`;if(ok===TR[t][2].length)confetti()}
+  if(b.dataset.s!==undefined){const t=+b.dataset.s;TR[t][2].forEach(([v,a],i)=>{const el=$(`t${t}_${i}`);el.value=a;el.classList.add('ok');el.classList.remove('no')});$('ts'+t).textContent='Відповіді показано'}});
+
+/* ---------- 4. Alternation ---------- */
+const AL=[['погодити','погоджений','[дж] — [д]'],['об’їздити','об’їжджений','[ждж] — [зд]'],['стригти','стрижений','[ж] — [г]'],['зберегти','збережений','[ж] — [г]'],['знизити','знижений','[ж] — [з]'],['зобразити','зображений','[ж] — [з]'],['оголосити','оголошений','[ш] — [с]'],['посадити','посаджений','[дж] — [д]']];
+$('altG').innerHTML=AL.map(([w,a,c])=>`<button class="ic"><span class="w">${w}</span><span class="a">${a}</span><span class="c">${c}</span><span class="h">натисни, щоб перевірити</span></button>`).join('');
+$('altG').addEventListener('click',e=>{const b=e.target.closest('.ic');if(b)b.classList.toggle('open')});
+
+/* ---------- 5. Norms ---------- */
+const PR=[['початкуючий поет','поет-початківець'],['діюча особа','дійова особа'],['діючий закон','чинний закон'],['діюча сила','активна сила'],['бажаючий','охочий'],['мандруючий','мандрівний'],['захоплююча подорож','захоплива подорож'],['хвилюючі слова','слова, що хвилюють (зворушливі слова)']];
+$('pairs').innerHTML=PR.map(([b,g])=>`<button class="pr"><span class="bad">${b}</span><span class="good">${g}</span><span class="h">натисни, щоб виправити</span></button>`).join('');
+$('pairs').addEventListener('click',e=>{const b=e.target.closest('.pr');if(b)b.classList.add('open')});
+const WY=[['Іменником','працюючий — працівник; керуючий — керівник; танцюючий — танцівник'],['Прикметником','захоплюючий — захопливий; знеболюючий — знеболювальний; бажаючий — охочий'],['Сполукою з прийменником','сидячі місця — місця для сидіння; сплячі години — години для спання'],['Пасивним дієприкметником','думаючий — задуманий'],['Описовою конструкцією','розмовляючий чоловік — чоловік, який розмовляє']];
+$('ways').innerHTML=WY.map(([h,t],i)=>`<div class="way"><b>${i+1}. ${h}</b>${t}</div>`).join('');
+const ED=[['…про цю засохшу пляму','засохшу','засохлу — активний дієприкметник минулого часу твориться суфіксом -л-'],['…жодний миючий засіб не впорається','миючий засіб','мийний засіб — замість активного дієприкметника вживаємо прикметник'],['Давайте відкладемо виступ.','давайте відкладемо','відкладімо — правильна форма наказового способу']];
+$('eds').innerHTML=ED.map(e=>`<button class="ed"><span><q>${e[0]}</q></span><span class="r"><span class="hid">Де помилка? Натисни</span></span></button>`).join('');
+$('eds').addEventListener('click',e=>{const b=e.target.closest('.ed');if(!b)return;const d=ED[[...$('eds').children].indexOf(b)];b.querySelector('.r').innerHTML=`<span class="bad2">${d[1]}</span><span class="fix">${d[2]}</span>`;confetti(15)});
+
+
+/* ---------- 7. ZNO test ---------- */
+const Z=[
+{q:'Укажіть правильний варіант послідовного заповнення пропусків. Щоб запашні паляниці потрапили до нас на стіл, спочатку висівають зерно в ___ ґрунт, потім збирають урожай, ___ борошно, а вже з нього випікають хліб.',o:['родючий, мелять','родячий, мелють','родющий, мелють','родющий, мелять','родючий, мелють'],a:4,e:'Правильно: родючий ґрунт (прикметник, а не активний дієприкметник), мелють (молоти — І дієвідміна).'},
+{src:1,q:'Правильно утворено дієприкметник у рядку',o:['висохнути — висохший','упіймати — упіймавший','умитися — умившийся','одягнути — одягнений','посадити — посадений'],a:3,e:'Одягнути — одягнений. Правильно також: висохлий, посаджений. Форми на -вший, -шийся в українській мові не вживаються.'},
+{q:'Правильно утворено всі форми дієприкметників у рядку',o:['лежачий, посивілий, побачений, оформлений','накреслений, зшитий, нафарбований, помолодівший','зацікавлений, роблячий, уславлений, змарнілий','розвалений, потемнівший, палаючий, знайдений','зцілений, випечений, забутий, посміхаючийся'],a:0,e:'Помилкові форми: помолодівший (помолоділий), роблячий, потемнівший (потемнілий), посміхаючийся.'},
+{q:'Активний дієприкметник минулого часу вжито в рядку',o:['скошена трава','зів’ялі квіти','тремтячий голос','розбитий посуд','написаний лист'],a:1,e:'Квіти зів’яли самі — ознака за дією, яку виконує сам предмет, суфікс -л-.'},
+{q:'Пасивний дієприкметник ужито в рядку',o:['посивіле волосся','ревучий потік','викопана морква','змарніле обличчя','лежачий камінь'],a:2,e:'Моркву хтось викопав — дію над предметом виконує інший, суфікс -н-.'},
+{q:'Без стилістичної помилки вжито словосполучення',o:['діючий закон','бажаючі взяти участь','захоплююча подорож','чинний закон','початкуючий поет'],a:3,e:'Активних дієприкметників теперішнього часу слід уникати: чинний закон, охочі взяти участь, захоплива подорож, поет-початківець.'},
+{q:'Правильно утворено дієприкметник від дієслова в рядку',o:['зносити — зноснений','погодити — погоджений','зберегти — зберегений','знизити — знизений','оголосити — оголосений'],a:1,e:'Під час творення пасивних дієприкметників відбувається чергування: погоджений [дж]—[д], збережений, знижений, оголошений.'},
+{q:'Суфікс -ен- має дієприкметник',o:['зібраний','бачений','забутий','посивілий','пекучий'],a:1,e:'Бачити — бач-ен-ий. Зібраний має суфікс -н-, забутий — -т-, посивілий — -л-, пекучий — -уч-.'},
+{q:'Дієприкметник із суфіксом -уч- (-юч-) утворено від дієслова',o:['пекти','тремтіти','лежати','сидіти','спати'],a:0,e:'Пекти — печуть (І дієвідміна) → пекучий. Дієслова ІІ дієвідміни мають суфікс -ач- (-яч-): тремтячий, лежачий, сидячий, сплячий.'},
+{q:'Активний дієприкметник треба замінити прикметником у словосполученні',o:['знеболюючий засіб','зів’ялі квіти','вишита сорочка','побілені стіни','розбитий посуд'],a:0,e:'Правильно: знеболювальний засіб. Активних дієприкметників теперішнього часу слід уникати.'},
+{src:1,q:'Не потребує редагування словосполучення',o:['стомившийся турист','початкуючі спортсмени','дозрівші яблука','цілюща вода'],a:3,e:'Правильно: стомлений турист, спортсмени-початківці, дозрілі яблука. «Цілющий» — прикметник, помилки немає.'},
+{src:1,q:'Неправильно утворено форму дієприкметника',o:['посаджений','виготовлений','продуманий','одягнувший'],a:3,e:'Форм на -вший в українській мові немає: правильно — одягнений, одягнутий.'},
+{src:1,q:'Подвоєну літеру н треба писати в слові',o:['розбавле..і','бето..і','обплете..і','запале..і'],a:1,e:'«Бетонні» — прикметник, утворений від іменника «бетон» за допомогою суфікса -н-: бетон + н. Дієприкметники розбавлені, обплетені, запалені пишемо з однією н.'},
+{src:1,q:'Усі дієприкметники з не треба писати разом у рядку',o:['(не)скошена трава, (не)прочитана книжка, (не)виконане завдання','(не)скошена косарями трава, (не)прочитана книжка, (не)виконане завдання','(не)скошена трава, (не)прочитана мною книжка, (не)виконане завдання','(не)скошена трава, (не)прочитана книжка, (не)виконане вчасно завдання'],a:0,e:'Не з дієприкметником без залежних слів пишемо разом: нескошена трава. Якщо є залежні слова — окремо: не скошена косарями трава.'},
+{src:1,q:'Помилково вжито слово в рядку',o:['знаний у столиці','бувший у користуванні','охочий відвідати','необхідне обладнання','прикрі помилки'],a:1,e:'«Бувший» — ненормативна форма. Правильно: уживаний, який був у користуванні.'},
+{src:1,q:'Укажіть правильний варіант послідовного заповнення пропусків. Іменинниця радо зустрічала ___, і свято видалося справді ___.',o:['гостів, захоплене','гостей, захоплююче','гостів, захопливе','гостей, захоплене','гостей, захопливе'],a:4,e:'Правильно: гостей (Р. в. мн.), захопливе (прикметник замість активного дієприкметника «захоплююче»).'},
+{src:1,q:'Укажіть правильний варіант послідовного заповнення пропусків. Навесні ___ біля паркану кущі смородини вкрилися ___ бруньками.',o:['посажені, набубнявівшими','посаджені, набубнявівшими','посажені, набубнявілими','посаджені, набубнявілими'],a:3,e:'Посадити — посаджений (чергування [д] — [дж]); набубнявіти — набубнявілий (суфікс -л-).'},
+{src:1,q:'Неправильно утворено обидва слова в рядку',o:['заброньовані, знизившийся','змужнівший, енергоощадні','очікуючий, промокше','примружені, зніяковівший','зрадівший, комбінована'],a:2,e:'Очікуючий — краще «який очікує»; промокше — правильно «промокле». В інших рядках помилкове лише одне слово.'},
+{src:1,q:'Помилку у творенні дієприкметника допущено в усіх варіантах, ОКРІМ',o:['бажаючий','оточуючий','бувший','знеболюючий','пожовкле'],a:4,e:'Пожовкле — правильна форма з суфіксом -л-. Правильно також: охочий, навколишній, колишній, знеболювальний.'},
+{q:"Активний дієприкметник теперішнього часу вжито в рядку",o:["зів’ялий лист", "палаючий вогонь", "скошений луг", "зміцнілий голос", "написаний вірш"],a:1,e:"Вогонь палає зараз сам — активний дієприкметник теперішнього часу з суфіксом -юч-."},
+{q:"Пасивний дієприкметник із суфіксом -т- вжито в рядку",o:["зібраний урожай", "бачений фільм", "посивілий дід", "забутий спогад", "ревучий потік"],a:3,e:"Забути — забу-т-ий. Зібраний має -н-, бачений — -ен-, посивілий — -л- (активний), ревучий — -уч- (активний)."},
+{q:"Правильно утворено дієприкметник від дієслова «стригти»",o:["стригтий", "стриганий", "стригований", "стрижний", "стрижений"],a:4,e:"Стригти — стрижений: чергування [г] — [ж]."},
+{q:"Правильно утворено дієприкметник від дієслова «зберегти»",o:["зберегений", "зберігший", "збережений", "зберіганий", "збереглий"],a:2,e:"Зберегти — збережений: чергування [г] — [ж], суфікс -ен-."},
+{q:"Чергування [з] — [ж] відбувається при творенні дієприкметника",o:["оголошений", "погоджений", "збережений", "стрижений", "знижений"],a:4,e:"Знизити — знижений [з] — [ж]. Оголошений: [с] — [ш]; погоджений: [д] — [дж]; збережений, стрижений: [г] — [ж]."},
+{q:"Чергування [с] — [ш] відбувається при творенні дієприкметника",o:["запрошений", "зображений", "посаджений", "знижений", "об’їжджений"],a:0,e:"Запросити — запрошений."},
+{q:"Активний дієприкметник треба замінити іменником у словосполученні",o:["працюючі люди", "зів’ялі квіти", "скошена трава", "прочитана книжка", "вишитий рушник"],a:0,e:"Працюючі люди → працівники. Інші словосполучення нормативні."},
+{q:"Нормативним є словосполучення",o:["сидячі місця", "сплячі години", "миючий засіб", "місця для сидіння", "відпочиваючі"],a:3,e:"Правильно: місця для сидіння, години для спання, мийний засіб, відпочивальники."},
+{q:"Слово «бажаючий» правильно замінити словом",o:["бажаний", "бажальний", "бажавший", "побажаний", "охочий"],a:4,e:"Бажаючі взяти участь → охочі взяти участь."},
+{q:"Правильно замінено словосполучення «діючий закон»",o:["дійовий закон", "діяльний закон", "існуючий закон", "чинний закон", "активний закон"],a:3,e:"Закон, що діє, — чинний закон."},
+{q:"Не з дієприкметником треба писати окремо в реченні",o:["На столі лежала (не)прочитана книжка.", "(Не)скошена трава шелестіла від вітру.", "Робота ще (не)закінчена.", "(Не)вивчений вірш турбував учня.", "Ми минули (не)зорані поля."],a:2,e:"Дієприкметник у ролі присудка з не пишемо окремо: робота ще не закінчена."},
+{q:"Не з дієприкметником треба писати разом у рядку",o:["(не)дописаний учнем твір", "(не)дописаний до кінця твір", "ще (не)дописаний автором твір", "(не)дописаний твір"],a:3,e:"Без залежних слів — разом: недописаний твір. Із залежними словами — окремо."},
+{q:"Подвоєну літеру н треба писати в слові",o:["зробле..ий", "незбагне..ий", "написа..ий", "скоше..ий", "побіле..ий"],a:1,e:"Незбагненний — прикметник із суфіксом -енн-. Дієприкметники зроблений, написаний, скошений, побілений — з однією н."},
+{q:"Усі слова є дієприкметниками в рядку",o:["розбитий, зів’ялий, пожовклий", "золотий, розбитий, синій", "читаючи, прочитаний, читати", "прочитано, скошено, розбито", "зелений, гарний, весняний"],a:0,e:"Розбитий, зів’ялий, пожовклий означають ознаку за дією. Читаючи — дієприслівник, прочитано — безособова форма на -но."},
+{q:"Безособову форму на -но, -то, а не дієприкметник ужито в реченні",o:["Лист написаний учора.", "Лист написано вчора.", "Написаний лист лежить на столі.", "Я прочитав написаний тобою лист.", "Учора написаний лист загубився."],a:1,e:"Написано — незмінна безособова форма: дія без виконавця."},
+{q:"Активний дієприкметник теперішнього часу від дієслова «пекти»",o:["печучий", "пекаючий", "пекучий", "печачий", "пікучий"],a:2,e:"Пекти — печуть (І дієвідміна) → пек-уч-ий."},
+{q:"Правильно утворено дієприкметник від дієслова «бачити»",o:["бачаний", "бачитий", "бачивший", "бачанний", "бачений"],a:4,e:"Бачити — бач-ен-ий, з однією н."},
+{q:"Неправильно узгоджено дієприкметник з іменником у рядку",o:["на вишитому рушнику", "з прочитаною книжкою", "у зів’ялих квітах", "до скошеного трави", "над побіленими стінами"],a:3,e:"Трава — жіночого роду: до скошеної трави."},
+{q:"Правильно утворено активний дієприкметник минулого часу від дієслова «почорніти»",o:["почорнівший", "почорніючий", "почорнілий", "почорнений", "почорнутий"],a:2,e:"Почорніти — почорні-л-ий: основа інфінітива + суфікс -л-."},
+{q:"Укажіть правильний варіант послідовного заповнення пропусків. У магазині продають ___ засоби та ___ одяг.",o:["миючі, бувший у вжитку", "мийні, вживаний", "миючі, вживаний", "мийні, бувший у вжитку"],a:1,e:"Правильно: мийні засоби (прикметник), уживаний одяг (пасивний дієприкметник)."}];
+function opts(list){return list.map((t,k)=>`<button data-k="${k}"><b>${LU[k]}</b>${esc(t)}</button>`).join('')}
+const score=()=>Object.entries(S.z).filter(([i,k])=>Z[i].a===k).length;
+function zTop(){$('zp').style.width=Object.keys(S.z).length/Z.length*100+'%';$('zs').textContent=`${score()} / ${Z.length}`}
+function zDraw(){zTop();
+  $('dots').innerHTML=Z.map((z,i)=>{const r=S.z[i];return `<button data-i="${i}" class="${i===S.zi?'cur':''} ${r===undefined?'':(r===z.a?'ok':'no')}" aria-label="Завдання ${i+1}">${i+1}</button>`}).join('');
+  if(S.zi>=Z.length){const sc=score();$('zq').style.display='none';$('final').classList.add('on');$('fbig').textContent=`${sc}/${Z.length}`;$('fmsg').textContent=sc>=35?'Блискуче! Ти справжній знавець дієприкметника!':sc>=27?'Дуже добре! Ще трохи — і буде ідеально.':sc>=16?'Непогано! Повтори правила й спробуй ще раз.':'Не засмучуйся! Переглянь матеріал уроку — і вперед.';if(sc>=27)confetti(80);return}
+  $('final').classList.remove('on');$('zq').style.display='';
+  const z=Z[S.zi],r=S.z[S.zi];
+  $('zq').innerHTML=`<span class="num2">Завдання ${S.zi+1} з ${Z.length}${z.src?' · з сайту ЗНО-онлайн':''}</span><h3>${esc(z.q)}</h3><div class="qopts" id="zo">${opts(z.o)}</div><p class="fb" id="zfb" aria-live="polite"></p><div class="znav"><button class="btn ghost" id="zPrev">← Назад</button><button class="btn" id="zNext">${S.zi===Z.length-1?'Результат':'Далі →'}</button></div>`;
+  if(r!==undefined)mark(r);$('zPrev').disabled=!S.zi}
+function mark(k){const z=Z[S.zi];[...$('zo').children].forEach((x,j)=>{x.disabled=true;if(j===z.a)x.classList.add('ok');else if(j===k)x.classList.add('no')});$('zfb').innerHTML=(k===z.a?'<b style="color:var(--ok)">Правильно!</b> ':`<b style="color:var(--no)">Неправильно.</b> Відповідь: ${LU[z.a]}. `)+esc(z.e)}
+$('zcard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.closest('#zo')){const k=+b.dataset.k;S.z[S.zi]=k;mark(k);if(k===Z[S.zi].a)confetti(20);$('dots').children[S.zi].classList.add(k===Z[S.zi].a?'ok':'no');zTop()}
+  else if(b.id==='zNext'){S.zi++;zDraw()}else if(b.id==='zPrev'&&S.zi>0){S.zi--;zDraw()}else if(b.id==='zAgain'){S.z={};S.zi=0;zDraw()}});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.zi=+b.dataset.i;zDraw()}});
+
+/* ---------- nav highlight ---------- */
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section').forEach(s=>navObs.observe(s));
+
+function start(d){if(d&&d.votes){Object.assign(S,d);Object.entries(d.t||{}).forEach(([i,v])=>{const e=$(i);if(e)e.value=v})}drawActs();zDraw()}
+hot?.snapshot(()=>({...S,t:Object.fromEntries([...document.querySelectorAll('.tin')].map(e=>[e.id,e.value]))}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
